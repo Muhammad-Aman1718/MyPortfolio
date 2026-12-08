@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TITLE_MAX_LENGTH, TITLE_SUFFIX } from "@/constants/constant";
 
 /**
  * Frontmatter validation. Schemas are strict, so a misspelt key fails the
@@ -24,6 +25,14 @@ const httpsUrl = z.url({ protocol: /^https$/ });
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "use lowercase words joined by hyphens");
 
 const textList = z.array(text).default([]);
+
+/** The page <title> (seoTitle, else title, plus the site suffix) must fit in search results. */
+const titleFits = (entry: { title: string; seoTitle?: string }) =>
+  (entry.seoTitle ?? entry.title).length + TITLE_SUFFIX.length <= TITLE_MAX_LENGTH;
+const titleTooLong = {
+  message: `page title is too long: keep seoTitle (or title) under ${TITLE_MAX_LENGTH - TITLE_SUFFIX.length + 1} characters`,
+  path: ["seoTitle"],
+};
 
 const metric = z.object({
   value: z.number(),
@@ -62,7 +71,8 @@ export const postFrontmatterSchema = z
   .refine((post) => !post.coverImage || post.coverImageAlt, {
     message: "coverImageAlt is required when coverImage is set",
     path: ["coverImageAlt"],
-  });
+  })
+  .refine(titleFits, titleTooLong);
 
 export const paperFrontmatterSchema = z
   .object({
@@ -90,4 +100,5 @@ export const paperFrontmatterSchema = z
   .refine((paper) => !paper.coverImage || paper.coverImageAlt, {
     message: "coverImageAlt is required when coverImage is set",
     path: ["coverImageAlt"],
-  });
+  })
+  .refine(titleFits, titleTooLong);

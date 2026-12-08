@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { ARTICLE_IMAGE } from "@/constants/constant";
+import { ARTICLE_IMAGE, CONTENT_MESSAGES } from "@/constants/constant";
 import useImageFallback from "@/hooks/useImageFallback";
+import { fillTemplate } from "@/utils/format";
 import { canOptimizeImage } from "@/utils/image";
 import { cn } from "@/utils/style";
 import Icon from "@/components/ui/Icon";
@@ -23,6 +24,9 @@ export default function ArticleImage({
   sizes = ARTICLE_IMAGE.sizes,
 }: ArticleImageProps) {
   const { failed, onError } = useImageFallback();
+
+  // Every article image needs alt text: an empty one fails the build instead of shipping
+  if (!alt.trim()) throw new Error(fillTemplate(CONTENT_MESSAGES.missingAlt, { src }));
 
   if (failed) {
     return (

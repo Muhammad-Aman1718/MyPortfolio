@@ -93,6 +93,12 @@ export const SITE: SiteConfig = {
 /** Default page title: "Name — Role". */
 export const SITE_TITLE = `${SITE.name} — ${SITE.role}`;
 
+/** Appended to every page's title by the root layout's title template. */
+export const TITLE_SUFFIX = ` | ${SITE.name}`;
+
+/** Longest full <title> (suffix included) search engines show without cutting it off. */
+export const TITLE_MAX_LENGTH = 70;
+
 /** schema.org @id of the site owner, shared by every JSON-LD block. */
 export const PERSON_ID = `${SITE.url}/#person`;
 
@@ -863,6 +869,7 @@ export const CONTENT_MESSAGES = {
   slugMismatch:
     '{file}: slug "{slug}" must match the file name ("{expected}.mdx")',
   duplicateSlug: 'Duplicate slug "{slug}" in {first} and {file}',
+  missingAlt: '[content] Image "{src}" has no alt text: describe what it shows, e.g. ![Settings screen on Android](…).',
 };
 
 /** Reading speed for the automatic reading time. */

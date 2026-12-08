@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { OG_IMAGE, SITE, SITE_TITLE, THEME } from "@/constants/constant";
+import { OG_IMAGE, SITE, SITE_TITLE, THEME, TITLE_SUFFIX } from "@/constants/constant";
 import type { ArticleMetaInput, PageMetaInput } from "@/types/types";
 
 /** Site-wide metadata for the root layout (title template, OG, robots). */
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: SITE_TITLE, template: `%s | ${SITE.name}` },
+  title: { default: SITE_TITLE, template: `%s${TITLE_SUFFIX}` },
   description: SITE.description,
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],
