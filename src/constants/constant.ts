@@ -86,7 +86,7 @@ export const SITE: SiteConfig = {
     },
     { label: "GitHub", href: "https://github.com/Muhammad-Aman1718" },
   ],
-  portrait: "/imgs/muhammad-aman.avif",
+  portrait: "/imgs/muhammad-aman.webp",
 };
 
 /** Raw theme values for places CSS variables can't reach (OG image, viewport). */
