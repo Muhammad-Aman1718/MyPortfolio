@@ -1,0 +1,354 @@
+---
+title: "How to add custom fonts in React Native (Expo and CLI)"
+slug: "custom-fonts-react-native"
+excerpt: "Add custom fonts to a React Native app the right way: the Expo config plugin, useFonts, the bare CLI setup, and fixes for fonts that work on iOS but not Android."
+publishedAt: "2026-12-09"
+author: "Muhammad Aman"
+category: "Tutorials"
+subcategory: "React Native"
+tags:
+  - "React Native"
+  - "Expo"
+  - "Fonts"
+  - "iOS"
+  - "Android"
+featured: true
+featuredOrder: 1
+status: "published"
+seoTitle: "How to Add Custom Fonts in React Native (Expo & CLI Guide)"
+seoDescription: "Step-by-step guide to custom fonts in React Native: the expo-font config plugin, useFonts, bare CLI setup, font weights, and fixing fonts that fail on Android."
+---
+
+Custom fonts are one of the first things a designer hands you and one of the first things that quietly breaks in a React Native app. The font looks perfect on the iOS simulator, then Android falls back to Roboto, or a release build ships with a flash of the system font on launch.
+
+This guide covers every current way to add custom fonts in React Native, in the order you should reach for them:
+
+- **Expo, embedded at build time** with the `expo-font` config plugin (recommended)
+- **Expo, loaded at runtime** with `useFonts` (for Expo Go and web)
+- **Bare React Native CLI** with `react-native.config.js`
+
+Then it covers the part most tutorials skip: font weights, the iOS/Android naming difference, and a checklist for when a font just won't show up.
+
+<Callout title="Versions">
+Written against Expo SDK 58 and the current React Native CLI. The bare CLI steps have stayed the same for several major versions.
+</Callout>
+
+## Pick your font files first
+
+Before touching any config, get the right files. It saves most of the debugging later.
+
+- **Use `.ttf` or `.otf`.** Both work on iOS and Android. `.woff` and `.woff2` are web formats: Expo can embed them on iOS only, so don't rely on them for a cross-platform app.
+- **Use the static files, not only the variable one.** A Google Fonts download includes a `static` folder with one file per weight (`Inter-Regular.ttf`, `Inter-Bold.ttf` and so on). Static files behave the same on every platform. Variable fonts are covered [further down](#variable-fonts).
+- **Only ship the weights you use.** Every file adds to the app size. Most apps need three: regular, medium or semibold, and bold.
+- **Check the license.** Google Fonts use the SIL Open Font License, which allows embedding in apps. Commercial fonts often need a separate app or "mobile embedding" license.
+
+Put the files in one folder at the root of your project:
+
+```bash
+assets/
+  fonts/
+    Inter-Regular.ttf
+    Inter-SemiBold.ttf
+    Inter-Bold.ttf
+```
+
+<Callout type="tip" title="Name the file after its PostScript name">
+iOS finds a font by the name stored inside the file, while Android uses the file name. If the file is named exactly like its PostScript name (for example `Inter-Bold`), the same `fontFamily` string works on both platforms. You can check the PostScript name in Font Book on macOS or by dropping the file into fontdrop.info.
+</Callout>
+
+## Option 1: Embed fonts with the expo-font config plugin (recommended)
+
+If your app uses Expo with a development build or EAS Build, this is the best option. The fonts are compiled into the native app, so they're available the instant the app starts: no loading state, no flash of the system font, no extra JavaScript.
+
+Install the package:
+
+```bash
+npx expo install expo-font
+```
+
+Then register the files in `app.json` (or `app.config.ts`):
+
+```json title="app.json"
+{
+  "expo": {
+    "plugins": [
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/Inter-Regular.ttf",
+            "./assets/fonts/Inter-SemiBold.ttf",
+            "./assets/fonts/Inter-Bold.ttf"
+          ]
+        }
+      ]
+    ]
+  }
+}
+```
+
+Rebuild the native app, because config plugins only run at build time:
+
+```bash
+npx expo prebuild --clean
+npx expo run:ios
+npx expo run:android
+```
+
+With EAS, start a new development build instead. A JavaScript reload is not enough.
+
+Now use the font by name:
+
+```tsx title="components/Heading.tsx"
+import { Text, StyleSheet } from "react-native";
+
+export function Heading({ children }: { children: React.ReactNode }) {
+  return <Text style={styles.heading}>{children}</Text>;
+}
+
+const styles = StyleSheet.create({
+  heading: {
+    fontFamily: "Inter-Bold",
+    fontSize: 28,
+  },
+});
+```
+
+### Map weights to one family on Android
+
+The simple `fonts` list gives you one family per file: `Inter-Regular`, `Inter-Bold` and so on. If you'd rather write `fontFamily: "Inter"` and switch weights with `fontWeight`, the plugin can group the files into one Android font family:
+
+```json title="app.json"
+[
+  "expo-font",
+  {
+    "android": {
+      "fonts": [
+        {
+          "fontFamily": "Inter",
+          "fontDefinitions": [
+            { "path": "./assets/fonts/Inter-Regular.ttf", "weight": 400 },
+            { "path": "./assets/fonts/Inter-SemiBold.ttf", "weight": 600 },
+            { "path": "./assets/fonts/Inter-Bold.ttf", "weight": 700 }
+          ]
+        }
+      ]
+    },
+    "ios": {
+      "fonts": [
+        "./assets/fonts/Inter-Regular.ttf",
+        "./assets/fonts/Inter-SemiBold.ttf",
+        "./assets/fonts/Inter-Bold.ttf"
+      ]
+    }
+  }
+]
+```
+
+On iOS the family name always comes from the font files themselves, so files from one family are grouped automatically. With this setup, `{ fontFamily: "Inter", fontWeight: "700" }` picks the bold file on both platforms.
+
+## Option 2: Load fonts at runtime with useFonts
+
+The config plugin needs a native build, so it doesn't work in Expo Go. For Expo Go, for the web, or for fonts you download later, load them in JavaScript with `useFonts` and keep the splash screen up until they're ready.
+
+```bash
+npx expo install expo-font expo-splash-screen
+```
+
+With Expo Router, do it once in the root layout:
+
+```tsx title="app/_layout.tsx"
+import { useEffect } from "react";
+import { Stack } from "expo-router";
+import { useFonts } from "expo-font";
+import * as SplashScreen from "expo-splash-screen";
+
+// Keep the splash screen visible until the fonts are ready
+SplashScreen.preventAutoHideAsync();
+
+export default function RootLayout() {
+  const [loaded, error] = useFonts({
+    "Inter-Regular": require("../assets/fonts/Inter-Regular.ttf"),
+    "Inter-Bold": require("../assets/fonts/Inter-Bold.ttf"),
+  });
+
+  useEffect(() => {
+    if (loaded || error) SplashScreen.hideAsync();
+  }, [loaded, error]);
+
+  // Render nothing until the fonts load (or fail, so the app never hangs)
+  if (!loaded && !error) return null;
+
+  return <Stack />;
+}
+```
+
+Two details that matter:
+
+1. **`useFonts` returns `[loaded, error]`.** Hide the splash screen when either is set. If you only wait for `loaded`, a missing file leaves users stuck on the splash screen forever.
+2. **The object key is the font family name.** Whatever you write as the key (`"Inter-Bold"` above) is exactly what goes in `fontFamily`.
+
+### Google Fonts in Expo
+
+The `@expo-google-fonts` packages bundle Google Fonts for you, so you don't need to download anything:
+
+```bash
+npx expo install expo-font @expo-google-fonts/inter
+```
+
+```tsx
+import { useFonts, Inter_400Regular, Inter_700Bold } from "@expo-google-fonts/inter";
+
+const [loaded, error] = useFonts({ Inter_400Regular, Inter_700Bold });
+
+// In your styles:
+// fontFamily: "Inter_700Bold"
+```
+
+You can also embed these with the config plugin by pointing it at the file inside `node_modules`. Be aware that the family name then differs by platform: Android uses the file name (`Inter_700Bold`) while iOS uses the PostScript name (`Inter-Bold`), so you'd need `Platform.select` to pick the right one. For a production app, I find it simpler to download the files into `assets/fonts` and embed them as shown in option 1.
+
+## Option 3: Bare React Native CLI
+
+Without Expo, React Native links fonts through a config file and a one-off command.
+
+Create `react-native.config.js` in the project root:
+
+```js title="react-native.config.js"
+module.exports = {
+  project: {
+    ios: {},
+    android: {},
+  },
+  assets: ["./assets/fonts/"],
+};
+```
+
+Then install the linking tool and run it:
+
+```bash
+npm install --save-dev react-native-asset
+npx react-native-asset
+```
+
+The [`react-native-asset`](https://github.com/unimonkiez/react-native-asset) tool copies the fonts into `android/app/src/main/assets/fonts` and adds them to the iOS project and its `Info.plist` (under `UIAppFonts`). Run it again whenever you add or remove a font file.
+
+Rebuild both apps, since fonts are native resources:
+
+```bash
+npx react-native run-ios
+npx react-native run-android
+```
+
+<Callout type="warning" title="react-native link is gone">
+Older tutorials use `npx react-native link`. That command was removed from the React Native CLI, so it will fail on any current project. Use `react-native-asset` instead.
+</Callout>
+
+## Font weights and the iOS vs Android naming trap
+
+This is where most "the font doesn't work on Android" bugs come from.
+
+React Native looks up fonts differently on each platform:
+
+| | Android | iOS |
+| --- | --- | --- |
+| `fontFamily` matches | The file name, without the extension | The family or PostScript name stored in the file |
+| `fontWeight` on a custom font | Only works if the weights are grouped into one family | Picks the matching face within the family |
+| Missing face | Falls back to the system font, or fakes bold | Falls back to the system font |
+
+The safest pattern for static fonts is **one `fontFamily` per weight, and no `fontWeight`**:
+
+```tsx
+// Works the same on iOS and Android
+const styles = StyleSheet.create({
+  body: { fontFamily: "Inter-Regular" },
+  label: { fontFamily: "Inter-SemiBold" },
+  title: { fontFamily: "Inter-Bold" },
+});
+```
+
+Avoid mixing the two:
+
+```tsx
+// Risky: Android looks for a family called "Inter-Regular" in bold,
+// doesn't find one and draws a synthetic bold
+const styles = StyleSheet.create({
+  title: { fontFamily: "Inter-Regular", fontWeight: "bold" },
+});
+```
+
+If you want `fontWeight` to drive the face, set up a real font family with the Android `fontDefinitions` shown in option 1.
+
+## Set a default font for the whole app
+
+Older answers suggest `Text.defaultProps`. Don't: React 19 dropped `defaultProps` for function components, and React Native's `Text` is one, so it no longer works reliably.
+
+Wrap `Text` once and use the wrapper everywhere instead:
+
+```tsx title="components/AppText.tsx"
+import { Text, type TextProps, StyleSheet } from "react-native";
+
+export function AppText({ style, ...props }: TextProps) {
+  return <Text {...props} style={[styles.base, style]} />;
+}
+
+const styles = StyleSheet.create({
+  base: { fontFamily: "Inter-Regular", color: "#111111" },
+});
+```
+
+The same wrapper is a natural place for your type scale, so `AppText` can take a `variant="title"` prop rather than repeating font sizes across screens.
+
+## Variable fonts
+
+A variable font packs every weight into one file. From Expo SDK 58, Expo supports them on both platforms, with some limits:
+
+- **Android** reads the weight axis (`wght`), which needs Android 10 or later.
+- **iOS** only exposes the named instances built into the file, such as Regular or Bold, not every value in between.
+
+If you need to support older Android versions or want identical rendering everywhere, static files are still the safer default.
+
+## Custom font not working? Check these in order
+
+1. **Did you rebuild the native app?** Embedded fonts (the config plugin or `react-native-asset`) need a fresh native build. Reloading JavaScript changes nothing.
+2. **Does the name match?** On Android it must equal the file name, without `.ttf`. On iOS it must equal the name inside the file. Renaming the file to its PostScript name fixes both.
+3. **Is `fontWeight` set on a single-weight family?** Remove it, or group the weights into one family (see above).
+4. **Is the format supported?** Use `.ttf` or `.otf`. A `.woff2` file works on the web but not on Android.
+5. **Is the path right?** `require()` paths are relative to the file calling them, and config paths are relative to the project root.
+6. **iOS still shows the old font?** Delete the app from the simulator, clean the build folder (Product → Clean Build Folder in Xcode) and build again.
+7. **Still nothing on iOS?** Check that the file is listed under `UIAppFonts` in `Info.plist` and is part of the app target in Xcode.
+
+## Accessibility: let fonts scale
+
+Custom fonts should still respect the user's text size setting. React Native scales `Text` by default through `allowFontScaling`, so don't turn it off globally. If a tight layout breaks at very large sizes, cap the scale on that element instead:
+
+```tsx
+<AppText maxFontSizeMultiplier={1.4}>Order summary</AppText>
+```
+
+Test your screens with the largest text size on a real device: long words in a custom font can wrap or clip where the system font didn't.
+
+## FAQ
+
+### What is the best way to add custom fonts in React Native?
+
+For Expo apps with a development build, embed them with the `expo-font` config plugin: they're available instantly with no loading code. For bare React Native CLI apps, use `react-native.config.js` with `npx react-native-asset`. Use `useFonts` when you need Expo Go or the web.
+
+### Why does my custom font work on iOS but not Android?
+
+Usually a name mismatch. Android matches `fontFamily` against the font's file name, while iOS uses the name stored inside the file. Rename the file to its PostScript name, rebuild, and remove any `fontWeight` that the family doesn't support.
+
+### Do custom fonts work in Expo Go?
+
+Fonts loaded at runtime with `useFonts` or `loadAsync` do. Fonts added through the `expo-font` config plugin need a development build, because they're compiled into the native app.
+
+### Can I use .woff or .woff2 fonts in React Native?
+
+Not reliably. Expo can embed `.woff` and `.woff2` on iOS only. Use `.ttf` or `.otf` for apps that run on both iOS and Android.
+
+### How do I make one font the default for every Text?
+
+Create a small `AppText` component that applies your `fontFamily`, and use it instead of `Text`. `Text.defaultProps` no longer works reliably since React 19.
+
+---
+
+Typography is a small detail that makes an app feel finished. If your React Native app has font, performance or release issues you'd like a second pair of eyes on, take a look at my [app audit](/services) or [get in touch](/contact).
