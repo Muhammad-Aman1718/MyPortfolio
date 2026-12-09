@@ -93,6 +93,18 @@ export const SITE: SiteConfig = {
 /** Default page title: "Name — Role". */
 export const SITE_TITLE = `${SITE.name} — ${SITE.role}`;
 
+/** Appended to every page's title by the root layout's title template. */
+export const TITLE_SUFFIX = ` | ${SITE.name}`;
+
+/** Longest full <title> (suffix included) search engines show without cutting it off. */
+export const TITLE_MAX_LENGTH = 70;
+
+/** Shortest full <title> before search engines treat it as too thin to describe the page. */
+export const TITLE_MIN_LENGTH = 30;
+
+/** Meta description range: shorter is "too short", longer is cut off in results (Bing flags over 160). */
+export const DESCRIPTION_LENGTH = { min: 50, max: 160 };
+
 /** schema.org @id of the site owner, shared by every JSON-LD block. */
 export const PERSON_ID = `${SITE.url}/#person`;
 
@@ -259,43 +271,43 @@ export const PAGE_META: Record<
   PageMetaInput
 > = {
   about: {
-    title: "About",
+    title: "About Me — React Native & Mobile App Developer",
     description:
       "Muhammad Aman is a mobile app developer from Faisalabad, Pakistan, building iOS and Android apps with React Native, Swift and Kotlin.",
     path: "/about",
   },
   experience: {
-    title: "Experience",
+    title: "Experience — Mobile App Developer Work History",
     description:
       "Work experience of Muhammad Aman — Mobile App Developer at SIGMAKODE, Full-Stack Developer at TECHLOSET and Frontend Developer at CodeeTechs, Faisalabad.",
     path: "/experience",
   },
   skills: {
-    title: "Skills",
+    title: "Skills — React Native, Swift & Kotlin Stack",
     description:
       "The mobile stack of Muhammad Aman — React Native, Expo, Swift, Kotlin, Redux Toolkit, Firebase and the tools to test and ship iOS and Android apps.",
     path: "/skills",
   },
   services: {
-    title: "Services",
+    title: "React Native App Development Services",
     description:
-      "Hire Muhammad Aman, React Native developer — a one-week app audit and rescue sprint, an MVP built for iOS and Android, or an ongoing development partner every month.",
+      "Hire Muhammad Aman, React Native developer: a one-week app audit and rescue sprint, an MVP for iOS and Android, or a monthly development partner.",
     path: "/services",
   },
   contact: {
-    title: "Contact",
+    title: "Contact — Hire a React Native Developer",
     description:
       "Contact Muhammad Aman about a mobile project — email contact@muhammad-aman.com or message on WhatsApp. Replies within 24 hours.",
     path: "/contact",
   },
   projects: {
-    title: "Projects",
+    title: "Projects — React Native iOS & Android Apps",
     description:
       "Mobile apps by Muhammad Aman — React Native, iOS and Android projects with case studies on the problem, the build and the result.",
     path: "/projects",
   },
   posts: {
-    title: "Posts & Research",
+    title: "Posts & Research on React Native",
     description:
       "Articles and research notes by Muhammad Aman on React Native, mobile performance and building software that scales.",
     path: "/posts",
@@ -863,6 +875,8 @@ export const CONTENT_MESSAGES = {
   slugMismatch:
     '{file}: slug "{slug}" must match the file name ("{expected}.mdx")',
   duplicateSlug: 'Duplicate slug "{slug}" in {first} and {file}',
+  missingAlt: '[content] Image "{src}" has no alt text: describe what it shows, e.g. ![Settings screen on Android](…).',
+  seoLength: "[seo] {path}: the {field} is {length} characters, keep it between {min} and {max}.",
 };
 
 /** Reading speed for the automatic reading time. */
@@ -1533,6 +1547,7 @@ export const LEGAL_PAGES: Record<
 
   refund: {
     title: "Refund Policy",
+    metaTitle: "Refund Policy for App Development Services",
     highlight: ["Policy"],
     path: "/refund-policy",
     updated: LEGAL_UPDATED,
@@ -2022,31 +2037,31 @@ export const PROJECTS: ProjectSummary[] = [
     tags: ["React Native", "TypeScript", "Healthcare"],
     images: [
       {
-        src: "/imgs/projects/dermacare/01.webp",
+        src: "/imgs/projects/dermacare/dermacare-doctors-home-profile.webp",
         alt: "Three iPhones showing the DermaCare doctors list, home schedule and a doctor profile",
       },
       {
-        src: "/imgs/projects/dermacare/02.webp",
+        src: "/imgs/projects/dermacare/dermacare-home-screen.webp",
         alt: "DermaCare home screen on an iPhone: your dermatologist, one tap away",
       },
       {
-        src: "/imgs/projects/dermacare/03.webp",
+        src: "/imgs/projects/dermacare/dermacare-booking-payment-flow.webp",
         alt: "Booking flow screens layered: doctor profile, payment confirmation and appointments",
       },
       {
-        src: "/imgs/projects/dermacare/04.webp",
+        src: "/imgs/projects/dermacare/dermacare-appointments-chat.webp",
         alt: "Appointments list and chat with a doctor on two iPhones",
       },
       {
-        src: "/imgs/projects/dermacare/05.webp",
+        src: "/imgs/projects/dermacare/dermacare-settings-patient-profile.webp",
         alt: "Settings on an iPhone lying flat, with the patient profile standing behind",
       },
       {
-        src: "/imgs/projects/dermacare/06.webp",
+        src: "/imgs/projects/dermacare/dermacare-app-screens-overview.webp",
         alt: "Five DermaCare screens fanned out: doctors, appointments, home, chat and profile",
       },
       {
-        src: "/imgs/projects/dermacare/07.webp",
+        src: "/imgs/projects/dermacare/dermacare-doctor-booking-calendar.webp",
         alt: "Doctor profile with booking calendar on a large iPhone: book a visit in seconds",
       },
     ],
@@ -2062,31 +2077,31 @@ export const PROJECTS: ProjectSummary[] = [
     tags: ["React Native", "TypeScript", "HR"],
     images: [
       {
-        src: "/imgs/projects/work-mate/01.webp",
+        src: "/imgs/projects/work-mate/work-mate-clock-in-home-session.webp",
         alt: "Three iPhones showing Work Mate clock-in, the home summary and an active work session",
       },
       {
-        src: "/imgs/projects/work-mate/02.webp",
+        src: "/imgs/projects/work-mate/work-mate-home-screen.webp",
         alt: "Work Mate home on an iPhone: your workday in one app",
       },
       {
-        src: "/imgs/projects/work-mate/03.webp",
+        src: "/imgs/projects/work-mate/work-mate-change-password-flow.webp",
         alt: "Change password, verification code and password updated screens layered",
       },
       {
-        src: "/imgs/projects/work-mate/04.webp",
+        src: "/imgs/projects/work-mate/work-mate-payroll-history.webp",
         alt: "Payroll details and monthly payroll history on two iPhones",
       },
       {
-        src: "/imgs/projects/work-mate/05.webp",
+        src: "/imgs/projects/work-mate/work-mate-office-assets-profile.webp",
         alt: "Office assets on an iPhone lying flat, with the profile standing behind",
       },
       {
-        src: "/imgs/projects/work-mate/06.webp",
+        src: "/imgs/projects/work-mate/work-mate-app-screens-overview.webp",
         alt: "Five Work Mate screens fanned out: sign in, sign up, home, clock-in and personal data",
       },
       {
-        src: "/imgs/projects/work-mate/07.webp",
+        src: "/imgs/projects/work-mate/work-mate-onboarding.webp",
         alt: "Work Mate onboarding on a large iPhone",
       },
     ],
@@ -2102,27 +2117,27 @@ export const PROJECTS: ProjectSummary[] = [
     tags: ["React Native", "TypeScript", "AI"],
     images: [
       {
-        src: "/imgs/projects/caption-ai/01.webp",
+        src: "/imgs/projects/caption-ai/caption-ai-premium-generator-recents.webp",
         alt: "Three iPhones showing Caption AI premium, the caption generator and recent captions",
       },
       {
-        src: "/imgs/projects/caption-ai/02.webp",
+        src: "/imgs/projects/caption-ai/caption-ai-caption-generator.webp",
         alt: "Caption AI generator on an iPhone: captions that sound like you",
       },
       {
-        src: "/imgs/projects/caption-ai/03.webp",
+        src: "/imgs/projects/caption-ai/caption-ai-password-reset-flow.webp",
         alt: "Password reset screens layered: verification code, new password and success",
       },
       {
-        src: "/imgs/projects/caption-ai/04.webp",
+        src: "/imgs/projects/caption-ai/caption-ai-onboarding.webp",
         alt: "Two onboarding screens with full-bleed photos on iPhones",
       },
       {
-        src: "/imgs/projects/caption-ai/05.webp",
+        src: "/imgs/projects/caption-ai/caption-ai-profile-login.webp",
         alt: "Profile on an iPhone lying flat, with the log-in screen standing behind",
       },
       {
-        src: "/imgs/projects/caption-ai/06.webp",
+        src: "/imgs/projects/caption-ai/caption-ai-app-screens-overview.webp",
         alt: "Five Caption AI screens fanned out: onboarding, splash, home, premium and recents",
       },
     ],
@@ -2138,31 +2153,31 @@ export const PROJECTS: ProjectSummary[] = [
     tags: ["React Native", "TypeScript", "Weather"],
     images: [
       {
-        src: "/imgs/projects/fire-weather/01.webp",
+        src: "/imgs/projects/fire-weather/fire-weather-settings-home-notifications.webp",
         alt: "Three iPhones showing Fire Weather settings, the 36°C home screen and notifications",
       },
       {
-        src: "/imgs/projects/fire-weather/02.webp",
+        src: "/imgs/projects/fire-weather/fire-weather-home-screen.webp",
         alt: "Fire Weather home on an iPhone: know the fire risk before you head out",
       },
       {
-        src: "/imgs/projects/fire-weather/03.webp",
+        src: "/imgs/projects/fire-weather/fire-weather-password-reset-flow.webp",
         alt: "Password reset screens layered: forgot password, email code and password changed",
       },
       {
-        src: "/imgs/projects/fire-weather/04.webp",
+        src: "/imgs/projects/fire-weather/fire-weather-sign-up-location.webp",
         alt: "Sign-up and location steps on two iPhones",
       },
       {
-        src: "/imgs/projects/fire-weather/05.webp",
+        src: "/imgs/projects/fire-weather/fire-weather-notifications.webp",
         alt: "Notifications on an iPhone lying flat, with the ready screen standing behind",
       },
       {
-        src: "/imgs/projects/fire-weather/06.webp",
+        src: "/imgs/projects/fire-weather/fire-weather-app-screens-overview.webp",
         alt: "Five Fire Weather screens fanned out: splash, sign-in, home, settings and profile",
       },
       {
-        src: "/imgs/projects/fire-weather/07.webp",
+        src: "/imgs/projects/fire-weather/fire-weather-splash-screen.webp",
         alt: "Fire Weather Alert splash screen on a large iPhone",
       },
     ],
@@ -2175,7 +2190,7 @@ export const PROJECTS: ProjectSummary[] = [
 export const CASE_STUDIES: Record<string, CaseStudy> = {
   "work-mate": {
     summary:
-      "An HR and task app for employees: clock in and out, see today's meetings and tasks, check payroll and tax, and keep personal details and office assets up to date.",
+      "An HR and task app for employees: clock in and out, see today's meetings and tasks, check payroll and tax, and keep personal details and office assets current.",
     timeline: "",
     team: "Mobile app development from a Figma UI kit",
     platform: "iOS & Android",
@@ -2222,7 +2237,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   "fire-weather": {
     summary:
-      "A fire-weather alert app: it shows the conditions that drive wildfire risk where you are — temperature, humidity, wind and drought index — and alerts you when they cross the limits you set.",
+      "A fire-weather alert app: it tracks the temperature, humidity, wind and drought index behind wildfire risk near you, and alerts you past the limits you set.",
     timeline: "",
     team: "Mobile app development from a UI design",
     platform: "iOS & Android",
@@ -2274,7 +2289,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   "caption-ai": {
     summary:
-      "An AI post and caption generator: pick a photo, choose the mood, the platform and the tone, and get captions ready to post — with a premium tier for more styles.",
+      "An AI caption generator: pick a photo, choose the mood, the platform and the tone, and get captions ready to post — with a premium tier for more styles.",
     timeline: "",
     team: "Mobile app development from a UI design",
     platform: "iOS & Android",
@@ -2321,7 +2336,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   dermacare: {
     summary:
-      "A dermatology patient app: find a skin specialist, check their schedule, book and pay for a visit, and keep in touch with the doctor through chat — all from one blue, calm interface.",
+      "A dermatology patient app: find a skin specialist, check their schedule, book and pay for a visit, and chat with the doctor — all from one calm, blue interface.",
     timeline: "",
     team: "Mobile app development from a Figma UI kit",
     platform: "iOS & Android",

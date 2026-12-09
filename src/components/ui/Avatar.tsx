@@ -12,7 +12,7 @@ export default function Avatar({ className, priority = false }: AvatarProps) {
   return (
     <Image
       src={SITE.portrait}
-      alt=""
+      alt={SITE.name}
       width={1254}
       height={1254}
       sizes={UI.avatarSizes}

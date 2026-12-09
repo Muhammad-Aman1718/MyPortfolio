@@ -283,6 +283,8 @@ export type Project = ProjectSummary & CaseStudy;
 
 export interface LegalPageContent {
   title: string;
+  /** <title> when the heading alone is too short for search results */
+  metaTitle?: string;
   highlight: readonly string[];
   description: string;
   path: string;

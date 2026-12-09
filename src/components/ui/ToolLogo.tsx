@@ -9,7 +9,7 @@ export default function ToolLogo({ tool, size = 16, className }: ToolLogoProps) 
     return (
       <Image
         src={`/logos/${tool.logo}.svg`}
-        alt=""
+        alt={`${tool.name} logo`}
         width={size}
         height={size}
         unoptimized
