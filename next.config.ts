@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
     qualities: [75, 90],
     remotePatterns: imageHost ? [{ protocol: "https", hostname: imageHost, pathname: "/**" }] : [],
   },
+  // On Vercel /index serves the home page too; send it to / so search engines see one URL
+  async redirects() {
+    return [{ source: "/index", destination: "/", permanent: true }];
+  },
 };
 
 export default nextConfig;

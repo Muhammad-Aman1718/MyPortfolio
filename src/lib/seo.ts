@@ -1,6 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { OG_IMAGE, SITE, SITE_TITLE, THEME, TITLE_SUFFIX } from "@/constants/constant";
+import {
+  CONTENT_MESSAGES,
+  DESCRIPTION_LENGTH,
+  OG_IMAGE,
+  SITE,
+  SITE_TITLE,
+  THEME,
+  TITLE_MAX_LENGTH,
+  TITLE_MIN_LENGTH,
+  TITLE_SUFFIX,
+} from "@/constants/constant";
 import type { ArticleMetaInput, PageMetaInput } from "@/types/types";
+import { fillTemplate } from "@/utils/format";
+
+/** Fails the build when a page's full title or meta description is outside the lengths search engines accept. */
+function checkLengths(path: string, title: string, description: string) {
+  const checks = [
+    { field: "title", length: (title + TITLE_SUFFIX).length, min: TITLE_MIN_LENGTH, max: TITLE_MAX_LENGTH },
+    { field: "meta description", length: description.length, ...DESCRIPTION_LENGTH },
+  ];
+  for (const { field, length, min, max } of checks) {
+    if (length < min || length > max) {
+      throw new Error(
+        fillTemplate(CONTENT_MESSAGES.seoLength, { path, field, length: `${length}`, min: `${min}`, max: `${max}` }),
+      );
+    }
+  }
+}
 
 /** Site-wide metadata for the root layout (title template, OG, robots). */
 export const rootMetadata: Metadata = {
@@ -40,6 +66,7 @@ export const rootViewport: Viewport = {
  * description, canonical URL and matching Open Graph / Twitter fields.
  */
 export function pageMeta({ title, description, path }: PageMetaInput): Metadata {
+  checkLengths(path, title, description);
   const full = `${title} | ${SITE.name}`;
   // A page-level openGraph object replaces the layout's, so the shared card is re-attached here
   const image = { url: OG_IMAGE.path, width: OG_IMAGE.width, height: OG_IMAGE.height, alt: SITE_TITLE };
@@ -65,6 +92,7 @@ export function articleMeta({
   canonical,
   noIndex = false,
 }: ArticleMetaInput): Metadata {
+  checkLengths(path, title, description);
   const full = `${title} | ${SITE.name}`;
   // A page-level openGraph object replaces the layout's, so the shared card is re-attached when there's no cover
   const images = [
