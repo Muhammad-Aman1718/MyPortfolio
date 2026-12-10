@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { COPY } from "@/constants/constant";
 import { articleMeta } from "@/lib/seo";
+import { breadcrumbs, caseStudy } from "@/lib/structuredData";
 import { getProject, neighbours, projects, tocItems } from "@/utils/content";
 import { fillTemplate } from "@/utils/format";
 import BackLink from "@/components/ui/BackLink";
+import JsonLd from "@/components/ui/JsonLd";
 import CtaPanel from "@/components/ui/CtaPanel";
 import MetricGrid from "@/components/ui/MetricGrid";
 import SharedPreview from "@/components/ui/SharedPreview";
@@ -25,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const project = getProject((await params).slug);
   if (!project) return {};
   return articleMeta({
-    title: `${project.name} — ${COPY.project.caseStudyTitle}`,
+    title: project.metaTitle ?? `${project.name} — ${COPY.project.caseStudyTitle}`,
     description: project.summary,
     path: `/projects/${project.slug}`,
   });
@@ -40,6 +42,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <>
+      <JsonLd data={caseStudy(project)} />
+      <JsonLd data={breadcrumbs([{ name: "Projects", path: "/projects" }, { name: project.name, path: `/projects/${project.slug}` }])} />
       <article className="container-site page-top">
         <BackLink href="/projects" label={COPY.project.all} />
 

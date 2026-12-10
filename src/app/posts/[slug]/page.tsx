@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { UI } from "@/constants/constant";
 import { getPost, getPosts, getRelatedPosts, getSeries } from "@/lib/content/posts";
 import { articleMeta } from "@/lib/seo";
-import { blogPosting } from "@/lib/structuredData";
+import { blogPosting, breadcrumbs } from "@/lib/structuredData";
 import JsonLd from "@/components/ui/JsonLd";
 import ReadingProgress from "@/components/ui/ReadingProgress";
 import Toc from "@/components/ui/Toc";
@@ -46,6 +46,7 @@ export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
   return (
     <>
       <JsonLd data={blogPosting(post)} />
+      <JsonLd data={breadcrumbs([{ name: "Posts", path: "/posts" }, { name: post.title, path: `/posts/${post.slug}` }])} />
       <ReadingProgress target="#article" />
 
       <article id="article" className="container-site page-top pb-16">

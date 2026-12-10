@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { COPY, SITE } from "@/constants/constant";
+import { breadcrumbs } from "@/lib/structuredData";
 import { pad2 } from "@/utils/format";
 import Icon from "@/components/ui/Icon";
 import InlineText from "@/components/ui/InlineText";
+import JsonLd from "@/components/ui/JsonLd";
 import PageHero from "@/components/ui/PageHero";
 import LegalBlock from "./LegalBlock";
 import type { LegalPageProps } from "@/types/types";
@@ -12,10 +14,11 @@ import type { LegalPageProps } from "@/types/types";
  * readable column on the right, and a contact card to close.
  */
 export default function LegalPage({ content }: LegalPageProps) {
-  const { title, highlight, updated, summary, sections } = content;
+  const { title, highlight, updated, summary, sections, path } = content;
 
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: title, path }])} />
       <PageHero
         eyebrow={COPY.legal.eyebrow}
         title={title}

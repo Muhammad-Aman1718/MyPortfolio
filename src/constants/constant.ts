@@ -248,7 +248,7 @@ export const UI = {
   dotSlotPx: 14,
   /** Case-study carousel: dots shown at once, their slot width (px) and time per image (ms) */
   carouselMaxDots: 5,
-  carouselDotSlotPx: 22,
+  carouselDotSlotPx: 24,
   carouselAutoplayMs: 4500,
   /** Showcase images are pre-compressed mock-ups: keep them sharp (needs images.qualities in next.config) */
   showcaseQuality: 90,
@@ -343,6 +343,7 @@ export const COPY = {
     pages: "Pages",
     elsewhere: "Elsewhere",
     legal: "Legal",
+    latestPost: "Latest article",
     rights: "All rights reserved.",
     backToTop: "Back to top",
   },
@@ -482,6 +483,7 @@ export const COPY = {
       description:
         "React Native app development services in three shapes — a one-week audit, an MVP built to a fixed scope, or a monthly development partner. Each priced up front.",
     },
+    seeWork: "See my case studies",
     featuredBadge: "Most requested",
     includes: "includes",
     discuss: "Discuss this",
@@ -517,6 +519,12 @@ export const COPY = {
     },
     basedIn: `Based in ${SITE.location.city}, ${SITE.location.country} (${SITE.location.timezone}) — working as a remote React Native developer with clients anywhere.`,
     booking: "Book a 20-min call",
+    explore: {
+      lead: "Not sure what you need yet? Compare my",
+      services: "services",
+      or: "or browse",
+      projects: "recent projects",
+    },
     faq: {
       eyebrow: "FAQ",
       title: "Common questions.",
@@ -2339,6 +2347,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
   },
   dermacare: {
+    metaTitle: "DermaCare — Doctor Appointment App Case Study",
     summary:
       "A doctor appointment app for dermatology patients: find a skin specialist, check their schedule, book and pay for a visit, and chat with the doctor.",
     timeline: "",

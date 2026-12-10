@@ -1,7 +1,7 @@
 /** schema.org JSON-LD builders, rendered through <JsonLd>. */
 import { EXPERIENCE, PERSON_ID, SERVICES, SITE } from "@/constants/constant";
 import { absoluteUrl } from "@/utils/content";
-import type { PaperSummary, PostSummary } from "@/types/types";
+import type { Faq, PaperSummary, PostSummary, Project } from "@/types/types";
 
 /** Who and what this site is (sitewide, in the root layout). */
 export const identityGraph = () => ({
@@ -100,4 +100,40 @@ export const scholarlyArticle = (paper: PaperSummary) => ({
   ...(paper.doi && { identifier: { "@type": "PropertyValue", propertyID: "DOI", value: paper.doi } }),
   ...((paper.paperUrl || paper.pdfUrl) && { sameAs: paper.paperUrl ?? paper.pdfUrl }),
   ...(paper.coverImage && { image: absoluteUrl(paper.coverImage) }),
+});
+
+/** Breadcrumb trail after Home, e.g. Projects › DermaCare (shown in search results). */
+export const breadcrumbs = (trail: { name: string; path: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [{ name: "Home", path: "/" }, ...trail].map((crumb, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: crumb.name,
+    item: absoluteUrl(crumb.path),
+  })),
+});
+
+/** FAQ answers exactly as shown on the page. */
+export const faqPage = (items: Faq[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+});
+
+/** A project case study, about the app it covers. */
+export const caseStudy = (project: Project) => ({
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: `${project.name} — case study`,
+  description: project.summary,
+  url: absoluteUrl(`/projects/${project.slug}`),
+  author: { "@type": "Person", "@id": PERSON_ID, name: SITE.name },
+  keywords: project.tags.join(", "),
+  ...(project.images?.[0] && { image: absoluteUrl(project.images[0].src) }),
+  about: { "@type": "MobileApplication", name: project.name, operatingSystem: project.platform },
 });

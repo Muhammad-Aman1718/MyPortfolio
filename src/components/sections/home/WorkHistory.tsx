@@ -32,7 +32,7 @@ export default function WorkHistory() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <p className="font-display text-lg font-bold leading-none">{company.company}</p>
               {company.current && (
-                <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-on-primary">
                   {about.current}
                 </span>
               )}

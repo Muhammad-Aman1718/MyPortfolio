@@ -6,6 +6,8 @@ import PageHero from "@/components/ui/PageHero";
 import AboutIntro from "@/components/sections/about/AboutIntro";
 import BeyondSection from "@/components/sections/about/BeyondSection";
 import JourneySection from "@/components/sections/about/JourneySection";
+import { breadcrumbs } from "@/lib/structuredData";
+import JsonLd from "@/components/ui/JsonLd";
 
 export const metadata = pageMeta(PAGE_META.about);
 
@@ -14,6 +16,7 @@ export default function About() {
 
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "About", path: "/about" }])} />
       <PageHero {...hero}>
         <a href={RESUME.href} download={RESUME.fileName} className="btn-primary">
           <Icon name="download" /> {resume}
