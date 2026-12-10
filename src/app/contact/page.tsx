@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { BOOKING_URL, CONTACT_FAQS, COPY, PAGE_META } from "@/constants/constant";
 import { pageMeta } from "@/lib/seo";
@@ -8,14 +9,18 @@ import Icon from "@/components/ui/Icon";
 import PageHero from "@/components/ui/PageHero";
 import ChannelCard from "@/components/contact/ChannelCard";
 import ContactForm from "@/components/contact/ContactForm";
+import { breadcrumbs, faqPage } from "@/lib/structuredData";
+import JsonLd from "@/components/ui/JsonLd";
 
 export const metadata = pageMeta(PAGE_META.contact);
 
 export default function Contact() {
-  const { hero, basedIn, faq, booking } = COPY.contact;
+  const { hero, basedIn, explore, faq, booking } = COPY.contact;
 
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Contact", path: "/contact" }])} />
+      <JsonLd data={faqPage(CONTACT_FAQS)} />
       <PageHero {...hero}>
         <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary">
           <Icon name="calendar" /> {booking}
@@ -29,6 +34,17 @@ export default function Contact() {
           ))}
           <p {...enter("left", 500)} className="rounded-3xl bg-surface p-6 text-sm text-muted">
             {basedIn}
+            <br />
+            <br />
+            {explore.lead}{" "}
+            <Link href="/services" className="link-underline text-fg">
+              {explore.services}
+            </Link>{" "}
+            {explore.or}{" "}
+            <Link href="/projects" className="link-underline text-fg">
+              {explore.projects}
+            </Link>
+            .
           </p>
         </div>
 

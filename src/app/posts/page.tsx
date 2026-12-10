@@ -3,8 +3,10 @@ import { getPosts } from "@/lib/content/posts";
 import { showDrafts } from "@/lib/content/files";
 import { getPapers } from "@/lib/content/research";
 import { pageMeta } from "@/lib/seo";
+import { breadcrumbs } from "@/lib/structuredData";
 import { enter } from "@/utils/style";
 import PostsBrowser from "@/components/content/PostsBrowser";
+import JsonLd from "@/components/ui/JsonLd";
 
 export const metadata = pageMeta(PAGE_META.posts);
 
@@ -13,6 +15,7 @@ export default function Posts() {
 
   return (
     <div className="container-site page-top pb-16">
+      <JsonLd data={breadcrumbs([{ name: "Posts", path: "/posts" }])} />
       <header className="max-w-190">
         <p {...enter("rise")} className="eyebrow">
           {posts.eyebrow}

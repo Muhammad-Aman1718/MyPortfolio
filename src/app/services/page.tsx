@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { COPY, FAQS, PAGE_META, SERVICES } from "@/constants/constant";
 import { pageMeta } from "@/lib/seo";
-import { serviceList } from "@/lib/structuredData";
+import { breadcrumbs, faqPage, serviceList } from "@/lib/structuredData";
 import CtaPanel from "@/components/ui/CtaPanel";
 import FaqSplit from "@/components/ui/FaqSplit";
 import JsonLd from "@/components/ui/JsonLd";
@@ -13,13 +14,19 @@ import ServiceCard from "@/components/services/ServiceCard";
 export const metadata = pageMeta(PAGE_META.services);
 
 export default function Services() {
-  const { hero, faq } = COPY.services;
+  const { hero, faq, seeWork } = COPY.services;
 
   return (
     <>
       <JsonLd data={serviceList()} />
+      <JsonLd data={faqPage(FAQS)} />
+      <JsonLd data={breadcrumbs([{ name: "Services", path: "/services" }])} />
 
-      <PageHero {...hero} />
+      <PageHero {...hero}>
+        <Link href="/projects" className="btn-secondary">
+          {seeWork}
+        </Link>
+      </PageHero>
 
       <div className="container-site pb-6">
         <Reveal

@@ -19,7 +19,8 @@
   --accent: var(--primary);
   --fg: #fafafa;
   --muted: #b8b8b8;
-  --subtle: #828282;
+  /* ≥4.5:1 on background, surface and surface-hi — WCAG 1.4.3 */
+  --subtle: #969696;
   --line: #2b2b2b;
   /* Boundaries of interactive controls (inputs) need ≥3:1 against bg and card — WCAG 1.4.11 */
   --line-strong: #6b6b6b;

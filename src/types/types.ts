@@ -269,6 +269,8 @@ export interface ProjectQuote {
 }
 
 export interface CaseStudy {
+  /** <title> when "Name — Case study" misses the page's keyword */
+  metaTitle?: string;
   summary: string;
   timeline: string;
   team: string;

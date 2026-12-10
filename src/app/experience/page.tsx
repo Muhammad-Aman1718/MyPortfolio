@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { COPY, PAGE_META } from "@/constants/constant";
 import { pageMeta } from "@/lib/seo";
-import { experienceProfile } from "@/lib/structuredData";
+import { breadcrumbs, experienceProfile } from "@/lib/structuredData";
 import { experienceByCompany } from "@/utils/content";
 import CtaPanel from "@/components/ui/CtaPanel";
 import Icon from "@/components/ui/Icon";
@@ -17,6 +17,7 @@ export default function Experience() {
   return (
     <>
       <JsonLd data={experienceProfile()} />
+      <JsonLd data={breadcrumbs([{ name: "Experience", path: "/experience" }])} />
 
       <PageHero {...hero}>
         <Link href="/contact" className="btn-primary">

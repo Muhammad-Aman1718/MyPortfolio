@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { BOOKING_URL, COPY, LEGAL_LINKS, NAV_LINKS, SITE } from "@/constants/constant";
+import { getPosts } from "@/lib/content/posts";
 import { elsewhereLinks } from "@/utils/contact";
 import Icon from "@/components/ui/Icon";
 import RotatingWord from "@/components/ui/RotatingWord";
 
 /** Closing statement with a rotating crimson verb, contact details and site links. */
 export default function Footer() {
+  // Links the newest article from every page, so new posts are never orphaned
+  const latest = getPosts()[0];
+
   return (
     <footer
       id="site-footer"
@@ -51,6 +55,14 @@ export default function Footer() {
                 </Link>
               ))}
             </div>
+            {latest && (
+              <>
+                <p className="eyebrow mt-3">{COPY.footer.latestPost}</p>
+                <Link href={`/posts/${latest.slug}`} className="link-underline footer-link justify-self-start">
+                  {latest.title}
+                </Link>
+              </>
+            )}
           </nav>
           <div className="flex flex-col items-start gap-2">
             <p className="eyebrow mb-1">{COPY.footer.elsewhere}</p>
