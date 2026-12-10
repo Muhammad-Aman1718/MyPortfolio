@@ -57,11 +57,15 @@ export const SITE: SiteConfig = {
     href: "https://wa.me/923281199135?text=Hello%20Muhammad%20Aman%2C%20I%27d%20like%20to%20discuss%20a%20project.",
   },
   description:
-    "Muhammad Aman is a mobile app developer in Faisalabad, Pakistan, building fast, reliable iOS and Android apps with React Native, Swift and Kotlin.",
+    "Hire Muhammad Aman, a freelance React Native developer building fast, reliable iOS and Android apps, with Swift and Kotlin when a feature needs native.",
   keywords: [
     "Muhammad Aman",
     "mobile app developer",
     "React Native developer",
+    "hire React Native developer",
+    "freelance React Native developer",
+    "remote React Native developer",
+    "React Native app development services",
     "iOS developer",
     "Android developer",
     "Expo",
@@ -91,7 +95,7 @@ export const SITE: SiteConfig = {
 
 /** Raw theme values for places CSS variables can't reach (OG image, viewport). */
 /** Default page title: "Name — Role". */
-export const SITE_TITLE = `${SITE.name} — ${SITE.role}`;
+export const SITE_TITLE = `Hire a React Native Developer for iOS & Android — ${SITE.name}`;
 
 /** Appended to every page's title by the root layout's title template. */
 export const TITLE_SUFFIX = ` | ${SITE.name}`;
@@ -271,9 +275,9 @@ export const PAGE_META: Record<
   PageMetaInput
 > = {
   about: {
-    title: "About Me — React Native & Mobile App Developer",
+    title: "About Me — Freelance React Native Developer",
     description:
-      "Muhammad Aman is a mobile app developer from Faisalabad, Pakistan, building iOS and Android apps with React Native, Swift and Kotlin.",
+      "Muhammad Aman is a freelance React Native developer from Faisalabad, Pakistan, building iOS and Android apps with React Native, Swift and Kotlin.",
     path: "/about",
   },
   experience: {
@@ -297,7 +301,7 @@ export const PAGE_META: Record<
   contact: {
     title: "Contact — Hire a React Native Developer",
     description:
-      "Contact Muhammad Aman about a mobile project — email contact@muhammad-aman.com or message on WhatsApp. Replies within 24 hours.",
+      "Hire a remote React Native developer for your app — email contact@muhammad-aman.com or message Muhammad Aman on WhatsApp. Replies within 24 hours.",
     path: "/contact",
   },
   projects: {
@@ -349,10 +353,10 @@ export const COPY = {
     booking: "Book a 20-min call",
   },
   home: {
-    badge: `${SITE.role} · iOS & Android`,
+    badge: "React Native Developer · iOS & Android",
     titleLead: "I build mobile apps",
     titleAccent: "people love to use.",
-    intro: `Hi, I'm ${SITE.name}. I design and ship fast, reliable apps with React Native — and go native with Swift and Kotlin when a feature needs it.`,
+    intro: `Hi, I'm ${SITE.name}, a freelance React Native developer. I design and ship fast, reliable iOS and Android apps — and go native with Swift and Kotlin when a feature needs it.`,
     primaryCta: "Book a call with me",
     secondaryCta: "See my work",
     builtWith: "Built with",
@@ -415,7 +419,7 @@ export const COPY = {
         "Mobile app developer focused on fast, reliable iOS and Android apps — turning complex requirements into apps that feel simple in the hand.",
     },
     resume: "Download résumé",
-    lead: `I'm ${SITE.name}, a mobile app developer building iOS and Android apps with React Native.`,
+    lead: `I'm ${SITE.name}, a freelance React Native developer building iOS and Android apps.`,
     paragraphs: [
       "I care about the details users feel: a quick launch, smooth 60fps screens, offline that just works, and a release that sails through store review. From the first screen to the App Store and Google Play, my work is shaped by apps real people use every day.",
       "I started on the web with React and Next.js, and moved to mobile for good. Today I build React Native apps at SIGMAKODE in Faisalabad — and drop into Swift or Kotlin when a feature needs to go native.",
@@ -476,7 +480,7 @@ export const COPY = {
       title: "What I can build for you.",
       highlight: ["build", "for", "you."],
       description:
-        "Three ways to work together — a one-week audit, an MVP built to a fixed scope, or a monthly development partner. Each priced up front.",
+        "React Native app development services in three shapes — a one-week audit, an MVP built to a fixed scope, or a monthly development partner. Each priced up front.",
     },
     featuredBadge: "Most requested",
     includes: "includes",
@@ -511,7 +515,7 @@ export const COPY = {
       description:
         "Tell me what you're building — the honest version, including the messy parts. That's usually where the interesting work is.",
     },
-    basedIn: `Based in ${SITE.location.city}, ${SITE.location.country} (${SITE.location.timezone}) — working with clients remotely.`,
+    basedIn: `Based in ${SITE.location.city}, ${SITE.location.country} (${SITE.location.timezone}) — working as a remote React Native developer with clients anywhere.`,
     booking: "Book a 20-min call",
     faq: {
       eyebrow: "FAQ",
@@ -2336,7 +2340,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   dermacare: {
     summary:
-      "A dermatology patient app: find a skin specialist, check their schedule, book and pay for a visit, and chat with the doctor — all from one calm, blue interface.",
+      "A doctor appointment app for dermatology patients: find a skin specialist, check their schedule, book and pay for a visit, and chat with the doctor.",
     timeline: "",
     team: "Mobile app development from a Figma UI kit",
     platform: "iOS & Android",
