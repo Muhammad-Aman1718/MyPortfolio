@@ -15,7 +15,14 @@ const nextConfig: NextConfig = {
   },
   // On Vercel /index serves the home page too; send it to / so search engines see one URL
   async redirects() {
-    return [{ source: "/index", destination: "/", permanent: true }];
+    return [
+      { source: "/index", destination: "/", permanent: true },
+      {
+        source: "/posts/custom-fonts-react-native",
+        destination: "/posts/how-to-add-custom-fonts-in-react-native",
+        permanent: true,
+      },
+    ];
   },
 };
 
