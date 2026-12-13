@@ -1,7 +1,8 @@
-import { COPY, FAQS } from "@/constants/constant";
+import BookingCard from "./BookingCard";
 import FaqList from "@/components/ui/FaqList";
 import SectionHeader from "@/components/ui/SectionHeader";
-import BookingCard from "./BookingCard";
+
+import { COPY, FAQS } from "@/constants/constant";
 
 /** FAQ accordion beside the booking card. */
 export default function FaqSection() {
@@ -11,7 +12,12 @@ export default function FaqSection() {
     <section className="container-site section">
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <SectionHeader eyebrow={faq.eyebrow} title={faq.title} highlight={faq.highlight} motion="fade" />
+          <SectionHeader
+            eyebrow={faq.eyebrow}
+            title={faq.title}
+            highlight={faq.highlight}
+            motion="fade"
+          />
           <div className="mt-8">
             <FaqList items={FAQS} />
           </div>

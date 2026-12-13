@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { COPY, TRANSITION_FORWARD } from "@/constants/constant";
-import { cn } from "@/utils/style";
 import Icon from "@/components/ui/Icon";
 import SharedPreview from "@/components/ui/SharedPreview";
 import ProjectCover from "@/components/content/ProjectCover";
+
+import { cn } from "@/utils/style";
 import type { ProjectTileProps } from "@/types/types";
+import { COPY, TRANSITION_FORWARD } from "@/constants/constant";
 
 /** Compact project card for the home carousel. */
 export default function ProjectTile({ project }: ProjectTileProps) {
@@ -21,12 +22,17 @@ export default function ProjectTile({ project }: ProjectTileProps) {
             project.images?.length ? "aspect-16/10" : "aspect-4/3",
           )}
         >
-          <ProjectCover project={project} sizes="(min-width: 1024px) 380px, (min-width: 640px) 60vw, 85vw" />
+          <ProjectCover
+            project={project}
+            sizes="(min-width: 1024px) 380px, (min-width: 640px) 60vw, 85vw"
+          />
         </div>
       </SharedPreview>
       <div className="flex items-start justify-between gap-4 px-1">
         <div className="min-w-0">
-          <h3 className="font-display text-xl font-bold tracking-tight">{project.name}</h3>
+          <h3 className="font-display text-xl font-bold tracking-tight">
+            {project.name}
+          </h3>
           <p className="mt-1 text-sm text-subtle">
             {project.type} · {project.role} · {project.year}
           </p>

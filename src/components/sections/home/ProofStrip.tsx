@@ -15,14 +15,20 @@ export default function ProofStrip() {
           <p className="eyebrow">{COPY.home.shippedWith}</p>
           <ul className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
             {COMPANIES.map((company) => (
-              <li key={company} className="font-display text-lg font-bold tracking-tight text-muted">
+              <li
+                key={company}
+                className="font-display text-lg font-bold tracking-tight text-muted"
+              >
                 {company}
               </li>
             ))}
           </ul>
         </div>
         <div className="min-w-0 flex-1">
-          <Marquee items={withLogos(CORE_TOOLS)} label={COPY.home.tickerLabel} />
+          <Marquee
+            items={withLogos(CORE_TOOLS)}
+            label={COPY.home.tickerLabel}
+          />
         </div>
       </div>
     </section>

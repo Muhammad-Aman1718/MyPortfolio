@@ -1,38 +1,39 @@
 /** schema.org JSON-LD builders, rendered through <JsonLd>. */
 import { EXPERIENCE, PERSON_ID, SERVICES, SITE } from "@/constants/constant";
 import { absoluteUrl } from "@/utils/content";
+import { isoDateTime } from "@/utils/format";
 import type { Faq, PaperSummary, PostSummary, Project } from "@/types/types";
 
-/** Who and what this site is (sitewide, in the root layout). */
-export const identityGraph = () => ({
+/** Who runs this site (sitewide, in the root layout). */
+export const personSchema = () => ({
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": PERSON_ID,
-      name: SITE.name,
-      url: SITE.url,
-      email: `mailto:${SITE.email}`,
-      jobTitle: SITE.role,
-      worksFor: { "@type": "Organization", name: SITE.employer },
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: SITE.location.city,
-        addressCountry: SITE.location.countryCode,
-      },
-      knowsAbout: SITE.knowsAbout,
-      sameAs: SITE.socials.map((s) => s.href),
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE.url}/#website`,
-      url: SITE.url,
-      name: SITE.name,
-      description: SITE.description,
-      inLanguage: "en",
-      publisher: { "@id": PERSON_ID },
-    },
-  ],
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: SITE.name,
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  jobTitle: SITE.role,
+  worksFor: { "@type": "Organization", name: SITE.employer },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: SITE.location.city,
+    addressCountry: SITE.location.countryCode,
+  },
+  knowsAbout: SITE.knowsAbout,
+  sameAs: SITE.socials.map((s) => s.href),
+});
+
+/** The site name shown in Google results — home page only, per Google's site-name guide. */
+export const websiteSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.name,
+  alternateName: [new URL(SITE.url).host],
+  description: SITE.description,
+  inLanguage: "en",
+  publisher: { "@id": PERSON_ID },
 });
 
 export const experienceProfile = () => ({
@@ -72,8 +73,8 @@ export const blogPosting = (post: PostSummary) => ({
   "@type": "BlogPosting",
   headline: post.seoTitle ?? post.title,
   description: post.seoDescription ?? post.excerpt,
-  datePublished: post.publishedAt,
-  dateModified: post.updatedAt ?? post.publishedAt,
+  datePublished: isoDateTime(post.publishedAt),
+  dateModified: isoDateTime(post.updatedAt ?? post.publishedAt),
   url: absoluteUrl(`/posts/${post.slug}`),
   mainEntityOfPage: absoluteUrl(`/posts/${post.slug}`),
   author:
@@ -93,7 +94,7 @@ export const scholarlyArticle = (paper: PaperSummary) => ({
   "@type": "ScholarlyArticle",
   headline: paper.seoTitle ?? paper.title,
   abstract: paper.abstract,
-  datePublished: paper.publishedAt,
+  datePublished: isoDateTime(paper.publishedAt),
   url: absoluteUrl(`/posts/research/${paper.slug}`),
   author: paper.authors.map((name) => ({ "@type": "Person", name })),
   keywords: paper.tags.join(", "),

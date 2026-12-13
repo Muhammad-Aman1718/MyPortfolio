@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { COPY, HERO_PLATFORMS, HERO_STACK, SITE } from "@/constants/constant";
-import { enter } from "@/utils/style";
 import Magnetic from "@/components/ui/Magnetic";
 import ToolChip from "@/components/ui/ToolChip";
 import ToolLogo from "@/components/ui/ToolLogo";
 
-/** Centred hero: platform badge, the promise, intro, actions and the stack. */
+import { enter } from "@/utils/style";
+import { COPY, HERO_PLATFORMS, HERO_STACK, SITE } from "@/constants/constant";
+
 export default function HeroSection() {
   const { home } = COPY;
 
@@ -17,7 +17,10 @@ export default function HeroSection() {
       >
         <span className="flex gap-1" aria-hidden="true">
           {HERO_PLATFORMS.map((platform) => (
-            <span key={platform.name} className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-hi">
+            <span
+              key={platform.name}
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-hi"
+            >
               <ToolLogo tool={platform} size={14} />
             </span>
           ))}
@@ -39,11 +42,17 @@ export default function HeroSection() {
         </span>
       </h1>
 
-      <p {...enter("rise", 450)} className="mt-6 max-w-[54ch] leading-relaxed text-muted md:text-lg">
+      <p
+        {...enter("rise", 450)}
+        className="mt-6 max-w-[54ch] leading-relaxed text-muted md:text-lg"
+      >
         {home.intro}
       </p>
 
-      <div {...enter("pop", 600)} className="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <div
+        {...enter("pop", 600)}
+        className="mt-8 flex flex-wrap items-center justify-center gap-3"
+      >
         <Magnetic>
           <Link href="/contact" className="btn-primary">
             {home.primaryCta}
@@ -54,11 +63,18 @@ export default function HeroSection() {
         </a>
       </div>
 
-      <div {...enter("rise", 750)} className="mt-12 flex flex-col items-center gap-3">
+      <div
+        {...enter("rise", 750)}
+        className="mt-12 flex flex-col items-center gap-3"
+      >
         <span className="eyebrow">{home.builtWith}</span>
         <ul className="flex flex-wrap justify-center gap-2">
           {HERO_STACK.map((tool) => (
-            <ToolChip key={tool.name} tool={tool} className="bg-surface hover:bg-surface-hi" />
+            <ToolChip
+              key={tool.name}
+              tool={tool}
+              className="bg-surface hover:bg-surface-hi"
+            />
           ))}
         </ul>
       </div>
