@@ -11,7 +11,7 @@ import {
   TITLE_SUFFIX,
 } from "@/constants/constant";
 import type { ArticleMetaInput, PageMetaInput } from "@/types/types";
-import { fillTemplate } from "@/utils/format";
+import { fillTemplate, isoDateTime } from "@/utils/format";
 
 /** Fails the build when a page's full title or meta description is outside the lengths search engines accept. */
 function checkLengths(path: string, title: string, description: string) {
@@ -110,8 +110,8 @@ export function articleMeta({
       siteName: SITE.name,
       title: full,
       description,
-      publishedTime,
-      modifiedTime,
+      publishedTime: publishedTime && isoDateTime(publishedTime),
+      modifiedTime: modifiedTime && isoDateTime(modifiedTime),
       authors,
       tags,
       images,

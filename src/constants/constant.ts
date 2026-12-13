@@ -106,6 +106,9 @@ export const TITLE_MAX_LENGTH = 70;
 /** Shortest full <title> before search engines treat it as too thin to describe the page. */
 export const TITLE_MIN_LENGTH = 30;
 
+/** Site time zone as an ISO 8601 offset, for dates in metadata and structured data. */
+export const UTC_OFFSET = "+05:00";
+
 /** Meta description range: shorter is "too short", longer is cut off in results (Bing flags over 160). */
 export const DESCRIPTION_LENGTH = { min: 50, max: 160 };
 

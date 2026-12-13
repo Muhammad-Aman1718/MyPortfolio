@@ -1,4 +1,5 @@
 /** Small text formatters shared across components. */
+import { UTC_OFFSET } from "@/constants/constant";
 import type { DayMonth } from "@/types/types";
 
 /** 1 → "01" — list numbers, counters, paper numbers. */
@@ -60,3 +61,6 @@ export const formatMonthYear = (isoDate: string): string =>
 /** "2026-07-14" → "July 14, 2026" (article headers). */
 export const formatLongDate = (isoDate: string): string =>
   new Date(isoDate).toLocaleString("en", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+/** "2026-12-09" → "2026-12-09T00:00:00+05:00"; values that already carry a time pass through. */
+export const isoDateTime = (date: string): string => (date.includes("T") ? date : `${date}T00:00:00${UTC_OFFSET}`);

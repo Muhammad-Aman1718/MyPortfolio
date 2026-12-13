@@ -28,7 +28,6 @@ export default function SelectedWork() {
         <Carousel label={work.carouselLabel} desktopCols="lg:grid-cols-3">
           {PROJECTS.slice(0, UI.homeProjects).map((project) => (
             <ProjectTile key={project.slug} project={project} />
-            // <div></div>
           ))}
         </Carousel>
       </Reveal>

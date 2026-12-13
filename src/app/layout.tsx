@@ -2,7 +2,7 @@ import "./globals.css";
 import { COPY, JS_FLAG_SCRIPT } from "@/constants/constant";
 import { fontVariables } from "@/lib/fonts";
 import { rootMetadata, rootViewport } from "@/lib/seo";
-import { identityGraph } from "@/lib/structuredData";
+import { personSchema } from "@/lib/structuredData";
 import ContactDock from "@/components/layout/ContactDock";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG_SCRIPT }} />
-        <JsonLd data={identityGraph()} />
+        <JsonLd data={personSchema()} />
       </head>
       {/* Extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to <body> before React hydrates */}
       <body id="top" className="flex min-h-full flex-col" suppressHydrationWarning>
